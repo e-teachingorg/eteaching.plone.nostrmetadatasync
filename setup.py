@@ -21,7 +21,7 @@ long_description = open("README.md").read()
 
 setup(
     name="eteaching.plone.nostrmetadatasync",
-    version="1.0.0",
+    version="1.0.1",
     description="Nostr integration for Plone 6.",
     long_description=long_description,
     long_description_content_type="text/markdown",
