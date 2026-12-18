@@ -41,6 +41,11 @@
       for="zope.interface.Interface"
   />
 
+  <adapter
+      factory="eteaching.plone.nostrmetadatasync.adapters.pattern_event.NostrPatternEvent"
+      provides="eteaching.plone.nostrmetadatasync.interfaces.INostrPatternEvent"
+      for="zope.interface.Interface"
+  />
 
   <!-- SUBSCRIBERS -->
 

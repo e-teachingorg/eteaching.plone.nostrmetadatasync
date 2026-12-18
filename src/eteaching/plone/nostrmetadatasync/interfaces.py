@@ -112,6 +112,45 @@ class INostrMetadataSyncSettings(Interface):
         required=False,
     )
 
+    pattern_adapter_types = schema.List(
+        title=_("label_pattern_adapter_types",
+                default="Pattern adapter types"),
+        description=_(
+            "help_pattern_adapter_types",
+            default="All content types for which the pattern "
+            "adapter is to be used are added here.",
+        ),
+        value_type=schema.Choice(
+            vocabulary="plone.app.vocabularies.ReallyUserFriendlyTypes",
+        ),
+        required=False,
+    )
+
+    pattern_search_params = schema.TextLine(
+        title=_("label_pattern_search_params",
+                default="Pattern query parameters"),
+        description=_(
+            "help_pattern_search_params",
+            default="Additional query parameter for pattern content "
+            "(e.g. key1=value1;key2=value2;key1=value3)",
+        ),
+        default="",
+        missing_value="",
+        required=False,
+    )
+
+    communities_pattern = schema.Tuple(
+        title=_("label_communities_pattern",
+                default="Communities with which the pattern type is synced"),
+        description=_(
+            "help_communities_pattern",
+            default=("One community hex public key per line (e.g. 5c090631223f"
+                     "8ead4c5b4b5091a072d321452db4116684b349b1b72ad37fffec)")
+        ),
+        value_type=schema.TextLine(),
+        required=False,
+    )
+
 
 class INostrTimeBasedCalendarEvent(Interface):
     """Interface for Nostr Time-Based Calendar Event that reads
@@ -152,10 +191,34 @@ class INostrAmbEvent(Interface):
     from eteaching.plone.nostrmetadatasync.interfaces import
                                 INostrAmbEvent
 
-    amb_event = INostrAmbEvent(AMBSupportedType)
+    amb_event = INostrAmbEvent(MyAMBSupportedType)
     tags = amb_event.tags()
     content = amb_event.content()
     kind = amb_event.kind
+
+    nostr_event = Event(kind=kind, content=content, tags=tags)
+    """
+
+
+class INostrPatternEvent(Interface):
+    """Interface for Nostr pattern Event that reads
+    its data from a Plone pattern supported type.
+
+    Kind Number: 30144
+    Event Range: Addressable
+    Defined in: NIP-DIDACTIC (companion to NIP-AMB)
+    https://nostrhub.io/naddr1qvzqqqrcvypzp0wzr7fmrcktw4sgemxh5zsq5auh08vnvlwf0x9anusn7pkft0zgqqgx2er4vejk2epdv35kgctrw35kx3w4057
+
+    // Usage with pynostr
+
+    from pynostr.event import Event
+    from eteaching.plone.nostrmetadatasync.interfaces import
+                                INostrPattern
+
+    pattern_event = INostrPatternEvent(MyPatternSupportedType)
+    tags = pattern_event.tags()
+    content = pattern_event.content()
+    kind = pattern_event.kind
 
     nostr_event = Event(kind=kind, content=content, tags=tags)
     """
