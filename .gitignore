@@ -43,6 +43,9 @@ var/
 /venv/
 constraints*.txt
 requirements*.txt
+
+# Other
 /.env
 /.project
 /.pydevproject
+.settings/
